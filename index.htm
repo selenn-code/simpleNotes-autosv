@@ -1,12 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simple Notes</title>
     <link rel="stylesheet" href="style.css">
 </head>
+
+<!-- 
+mendeteksi kalau user mengetik sesuatu => pakai on input event
+get apa yang diketik => element.value / area.value
+simpen => sementara console log (apa yang diketik)
+-->
+
 <body>
+
     <head>
         <h1>Welcome To Your Notepad</h1>
         <p>Tulislah pesan yang anda inginkan dibawah..</p>
@@ -16,5 +25,15 @@
     <main>
         <textarea placeholder="Mulai Mengetik" name="Notepad" id="note"></textarea>
     </main>
+
+    <script>
+        const area = document.getElementById('note');
+
+        area.addEventListener('input', function () {
+            const isi = area.value;
+            console.log(isi);
+        }, false);
+    </script>
 </body>
+
 </html>
