@@ -29,9 +29,35 @@ simpen => sementara console log (apa yang diketik)
     <script>
         const area = document.getElementById('note');
 
+        // BAGIAN A: LOAD DATA
+        const savedData = localStorage.getItem("myNote");
+
+        if (savedData !== null) {
+            const parsedData = JSON.parse(savedData);
+
+            area.value = parsedData.content;
+        };
+        // Cek apakah tersedia
+        // Parse JSON
+        // Masukkan ke textarea
+
+
+
+
+        // BAGIAN B: AUTOSAVE
         area.addEventListener('input', function () {
+
             const isi = area.value;
-            console.log(isi);
+
+            const data = {
+                content: isi
+            };
+
+            const jsonData = JSON.stringify(data);
+
+            localStorage.setItem('myNote', jsonData);
+            // localStorage.setItem()
+
         }, false);
     </script>
 </body>
