@@ -4,19 +4,22 @@ body {
     color: white;
     font-weight: bold;
     font-family: Arial, Helvetica, sans-serif;
+    height: fit-content;
 }
 
 textarea {
-  border: none;
-  outline: none;
-  resize: none; /* Optional: removes the corner resize handle */
-  background-color: black; /* Dark slate background */
-  color: #f8fafc;
-  font-family: Arial, Helvetica, sans-serif;
-  font-weight: bold;
-  height: 100vh;
-  width: 100%;
-  overflow: hidden;
+    border: none;
+    outline: none;
+    resize: none;
+    /* Optional: removes the corner resize handle */
+    background-color: black;
+    /* Dark slate background */
+    color: #f8fafc;
+    font-family: Arial, Helvetica, sans-serif;
+    font-weight: bold;
+    height: 100vh;
+    width: 100%;
+    overflow: hidden;
 }
 
 textarea::placeholder {
@@ -25,3 +28,23 @@ textarea::placeholder {
     font-weight: bold;
 }
 
+.buttonNav {
+    background-color: rgb(34, 32, 32);
+    border: none;
+    cursor: pointer;
+}
+
+.buttonNav:hover {
+    background-color: black;
+    border-radius: 4px;
+}
+
+nav {
+    background-color: rgb(34, 32, 32);
+    padding: 20px;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+}
