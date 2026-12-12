@@ -44,9 +44,10 @@ simpen => sementara console log (apa yang diketik)
         const savedData = localStorage.getItem("myNote");
 
         if (savedData !== null) {
-            const parsedData = JSON.parse(savedData);
+            // Converts a JavaScript Object Notation (JSON) string into an object.
 
-            area.value = parsedData.content;
+        
+            area.value = savedData;
         };
         // Cek apakah tersedia
         // Parse JSON
@@ -60,13 +61,7 @@ simpen => sementara console log (apa yang diketik)
 
             const isi = area.value;
 
-            const data = {
-                content: isi
-            };
-
-            const jsonData = JSON.stringify(data);
-
-            localStorage.setItem('myNote', jsonData);
+            localStorage.setItem('myNote', isi);
             // localStorage.setItem()
 
         }, false);
