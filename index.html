@@ -17,7 +17,7 @@ simpen => sementara console log (apa yang diketik)
 <body>
 
     <nav>
-        <button type="button" id="text-colour" class="buttonNav" popovertarget="popup" popovertargetaction="toggle">
+        <button type="button" id="textColour" class="buttonNav" popovertarget="popup" popovertargetaction="toggle">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="lucide lucide-baseline preview-icon">
@@ -35,7 +35,7 @@ simpen => sementara console log (apa yang diketik)
             <button id="yellow" class="color"></button>
         </div>
 
-        <button id="background-colour" class="buttonNav">
+        <button id="backgroundColour" class="buttonNav" popovertarget="popup2" popovertargetaction="toggle">
             <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
                 stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
                 class="lucide lucide-paint-bucket preview-icon">
@@ -45,6 +45,23 @@ simpen => sementara console log (apa yang diketik)
                     d="M21.145 18.38A3.34 3.34 0 0 1 20 16.5a3.3 3.3 0 0 1-1.145 1.88c-.575.46-.855 1.02-.855 1.595A2 2 0 0 0 20 22a2 2 0 0 0 2-2.025c0-.58-.285-1.13-.855-1.595" />
                 <path
                     d="m8.5 4.5 2.148-2.148a1.205 1.205 0 0 1 1.704 0l7.296 7.296a1.205 1.205 0 0 1 0 1.704l-7.592 7.592a3.615 3.615 0 0 1-5.112 0l-3.888-3.888a3.615 3.615 0 0 1 0-5.112L5.67 7.33" />
+            </svg>
+        </button>
+
+        <div id="popup2" popover>
+            <button id="blue" class="color"></button>
+            <div style="padding-left: 2px;"></div>
+            <button id="orange" class="color"></button>
+            <div style="padding-left: 2px;"></div>
+            <button id="white" class="color"></button>
+        </div>
+
+        <button id="reset" class="buttonNav">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none"
+                stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                class="lucide lucide-rotate-ccw preview-icon">
+                <path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8" />
+                <path d="M3 3v5h5" />
             </svg>
         </button>
     </nav>
@@ -58,16 +75,23 @@ simpen => sementara console log (apa yang diketik)
     <br>
     <main>
         <!-- <textarea placeholder="Mulai Mengetik" name="Notepad" id="note"></textarea> -->
-         <div id="note" contenteditable="true" data-placeholder="Mulai Mengetik"></div>
+        <div id="note" contenteditable="true" data-placeholder="Mulai Mengetik"></div>
     </main>
 
     <script>
         const area = document.getElementById('note');
+        const reset = document.getElementById('reset');
 
         const colors = [
             [document.getElementById('red'), 'red'],
             [document.getElementById('black'), 'black'],
             [document.getElementById('yellow'), 'yellow']
+        ];
+
+        const colors2 = [
+            [document.getElementById('blue'), 'blue'],
+            [document.getElementById('orange'), 'orange'],
+            [document.getElementById('white'), 'white']
         ];
 
         const savedHtml = localStorage.getItem('myNoteHtml');
@@ -88,6 +112,23 @@ simpen => sementara console log (apa yang diketik)
                 document.execCommand('foreColor', false, color);
             });
         });
+
+        colors2.forEach(([button, color]) => {
+            button.addEventListener('mousedown', event => event.preventDefault());
+            button.addEventListener('click', () => {
+                document.execCommand('hiliteColor', false, color);
+            });
+        });
+
+        reset.addEventListener('click', () => {
+            const text = area.innerText;
+            area.textContent = text;
+            area.style.color = 'white';
+            area.style.backgroundColor = 'black';
+            area.style.whiteSpace = 'pre-wrap';
+            localStorage.setItem('myNoteHtml', area.innerHTML);
+        });
+
     </script>
 
 
