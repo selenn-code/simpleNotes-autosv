@@ -50,33 +50,36 @@ nav {
 }
 
 #popup {
-    width: 80px;
-    height: 30px;
+    width: 130px;
+    height: 50px;
     background-color: rgb(27, 27, 27);
-    border-radius: 5px;
+    border-radius: 8px;
     position: fixed;
     top: auto;
     right: auto;
     left: 10px;
     bottom: calc(64px + 8px);
     margin: 0;
-    padding: 3px;
+    padding: 6px;
     box-sizing: border-box;
 }
 
 #popup:popover-open {
     display: flex;
     justify-content: center;
+    align-items: center;
+    gap: 8px;
 }
 
 .color {
-    width: 15px;
-    height: 15px;
+    width: 20px;
+    height: 20px;
     padding: 0;
     border: none;
     border-radius: 50%;
     cursor: pointer;
     border: 2px solid white;
+    
 }
 
 #red { background-color: red; }
