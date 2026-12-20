@@ -162,6 +162,10 @@ simpen => sementara console log (apa yang diketik)
             area.style.color = 'white';
             area.style.backgroundColor = 'black';
             area.style.whiteSpace = 'pre-wrap';
+            document.body.style.backgroundColor = 'black';
+            area.style.font = 'Arial, Helvetica, sans-serif';
+            area.style.fontWeight = 'bold'
+            document.querySelectorAll('h1, p').forEach(texts => texts.style.color = 'white');
             localStorage.setItem('myNoteHtml', area.innerHTML);
         });
 
