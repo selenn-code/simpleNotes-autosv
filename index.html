@@ -27,7 +27,7 @@ simpen => sementara console log (apa yang diketik)
             </svg>
         </button>
 
-        <div id="popup" popover>
+        <div id="popup" class="popupSection" popover>
             <button id="red" class="color"></button>
             <div style="padding-left: 2px;"></div>
             <button id="black" class="color"></button>
@@ -48,12 +48,28 @@ simpen => sementara console log (apa yang diketik)
             </svg>
         </button>
 
-        <div id="popup2" popover>
+        <div class="popupSection" id="popup2" popover>
             <button id="blue" class="color"></button>
             <div style="padding-left: 2px;"></div>
             <button id="orange" class="color"></button>
             <div style="padding-left: 2px;"></div>
             <button id="white" class="color"></button>
+        </div>
+
+        <button id="font" class="buttonNav" popovertarget="popup3">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-book-type preview-icon"><path d="M10 13h4"/><path d="M12 6v7"/><path d="M16 8V6H8v2"/><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20"/></svg>
+        </button>
+
+        <div id="popup3" popover>
+            <button id="bold">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-circle-letter-b preview-icon"><path d="M9 12h4.846a2.24 2.24 0 0 1 1.523.586 2 2 0 0 1 .001 2.828 2.24 2.24 0 0 1-1.524.586H9.5a.5.5 0 0 1-.5-.5v-7a.5.5 0 0 1 .5-.5H13a2 2 0 0 1 0 4"/><circle cx="12" cy="12" r="10"/></svg>
+            </button>
+            <button id="italic">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-italic preview-icon"><line x1="19" x2="10" y1="4" y2="4"/><line x1="14" x2="5" y1="20" y2="20"/><line x1="15" x2="9" y1="4" y2="20"/></svg>
+            </button>
+            <button id="underline">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-underline preview-icon"><path d="M6 4v6a6 6 0 0 0 12 0V4"/><line x1="4" x2="20" y1="20" y2="20"/></svg>
+            </button>
         </div>
 
         <button id="reset" class="buttonNav">
@@ -64,6 +80,17 @@ simpen => sementara console log (apa yang diketik)
                 <path d="M3 3v5h5" />
             </svg>
         </button>
+
+        <div style="padding-right: 20px;"></div>
+
+        <button id="lightTheme" class="buttonNav">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-sun preview-icon"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <button id="darkTheme" class="buttonNav">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-eclipse preview-icon"><circle cx="12" cy="12" r="10"/><path d="M12 2a7 7 0 1 0 10 10"/></svg>
+        </button>
+        
     </nav>
 
 
@@ -93,6 +120,15 @@ simpen => sementara console log (apa yang diketik)
             [document.getElementById('orange'), 'orange'],
             [document.getElementById('white'), 'white']
         ];
+
+        const fonts = [
+            [document.getElementById('bold'), 'bold'],
+            [document.getElementById('italic'), 'italic'],
+            [document.getElementById('underline'), 'underline']
+        ];
+
+        const darkTheme = document.getElementById('darkTheme');
+        const lightTheme = document.getElementById('lightTheme');
 
         const savedHtml = localStorage.getItem('myNoteHtml');
         if (savedHtml !== null) {
@@ -127,6 +163,27 @@ simpen => sementara console log (apa yang diketik)
             area.style.backgroundColor = 'black';
             area.style.whiteSpace = 'pre-wrap';
             localStorage.setItem('myNoteHtml', area.innerHTML);
+        });
+
+        fonts.forEach(([button, fonts]) => {
+            button.addEventListener('mousedown', event => event.preventDefault());
+            button.addEventListener('click', () => {
+                document.execCommand(fonts, false);
+            });
+        });
+
+        darkTheme.addEventListener('click', () => {
+            area.style.color = 'white';
+            document.body.style.backgroundColor = 'black';
+            area.style.backgroundColor = 'black';
+            document.querySelectorAll('h1, p').forEach(texts => texts.style.color = 'white');
+        });
+
+        lightTheme.addEventListener('click', () => {
+            area.style.color = 'black';
+            document.body.style.backgroundColor = 'white';
+            area.style.backgroundColor = 'white';
+            document.querySelectorAll('h1, p').forEach(texts => texts.style.color = 'black');
         });
 
     </script>
